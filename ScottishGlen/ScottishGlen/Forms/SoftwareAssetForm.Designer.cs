@@ -38,6 +38,8 @@
             AddSoftwareBtn = new Button();
             CollectSoftwareLbl = new Label();
             ViewSoftwareGrid = new DataGridView();
+            editSoftwareBtn = new Button();
+            DeleteSoftwareBtn = new Button();
             ((System.ComponentModel.ISupportInitialize)ViewSoftwareGrid).BeginInit();
             SuspendLayout();
             // 
@@ -122,15 +124,40 @@
             // 
             ViewSoftwareGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             ViewSoftwareGrid.Location = new Point(426, 119);
+            ViewSoftwareGrid.MultiSelect = false;
             ViewSoftwareGrid.Name = "ViewSoftwareGrid";
+            ViewSoftwareGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             ViewSoftwareGrid.Size = new Size(333, 178);
             ViewSoftwareGrid.TabIndex = 9;
+            ViewSoftwareGrid.CellContentClick += ViewSoftwareGrid_CellContentClick;
+            // 
+            // editSoftwareBtn
+            // 
+            editSoftwareBtn.Location = new Point(463, 315);
+            editSoftwareBtn.Name = "editSoftwareBtn";
+            editSoftwareBtn.Size = new Size(94, 23);
+            editSoftwareBtn.TabIndex = 10;
+            editSoftwareBtn.Text = "Edit";
+            editSoftwareBtn.UseVisualStyleBackColor = true;
+            editSoftwareBtn.Click += editSoftwareBtn_Click;
+            // 
+            // DeleteSoftwareBtn
+            // 
+            DeleteSoftwareBtn.Location = new Point(635, 315);
+            DeleteSoftwareBtn.Name = "DeleteSoftwareBtn";
+            DeleteSoftwareBtn.Size = new Size(89, 23);
+            DeleteSoftwareBtn.TabIndex = 11;
+            DeleteSoftwareBtn.Text = "Delete";
+            DeleteSoftwareBtn.UseVisualStyleBackColor = true;
+            DeleteSoftwareBtn.Click += DeleteSoftwareBtn_Click;
             // 
             // SoftwareAssetForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(DeleteSoftwareBtn);
+            Controls.Add(editSoftwareBtn);
             Controls.Add(ViewSoftwareGrid);
             Controls.Add(CollectSoftwareLbl);
             Controls.Add(AddSoftwareBtn);
@@ -160,5 +187,7 @@
         private Button AddSoftwareBtn;
         private Label CollectSoftwareLbl;
         private DataGridView ViewSoftwareGrid;
+        private Button editSoftwareBtn;
+        private Button DeleteSoftwareBtn;
     }
 }

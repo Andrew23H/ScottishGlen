@@ -88,5 +88,91 @@ namespace ScottishGlen.Forms
                 MessageBox.Show("An error occured: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void editSoftwareBtn_Click(object sender, EventArgs e)
+        {
+            if (ViewSoftwareGrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a software asset to edit");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(OSNameBox.Text) || string.IsNullOrWhiteSpace(VersionBox.Text) || string.IsNullOrWhiteSpace(ManufacturerBox.Text))
+            {
+                MessageBox.Show("All fields must be filled");
+                return;
+            }
+            try
+            {
+                int softwareId = Convert.ToInt32(ViewSoftwareGrid.SelectedRows[0].Cells["SoftwareAssetId"].Value);
+                using (var context = Program.CreateDbContext())
+                {
+                    var software = context.SoftwareAssets.Find(softwareId);
+                    if (software != null)
+                    {
+                        software.OSName = OSNameBox.Text;
+                        software.Version = VersionBox.Text;
+                        software.Manufacturer = ManufacturerBox.Text;
+                        context.SaveChanges();
+                        MessageBox.Show("updated successfully");
+                        LoadSoftwareAssets();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error has occurred: " + ex.Message);
+            }
+        }
+
+        private void ViewSoftwareGrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = ViewSoftwareGrid.Rows[e.RowIndex];
+                OSNameBox.Text = row.Cells["OSName"].Value.ToString();
+                VersionBox.Text = row.Cells["Version"].Value.ToString();
+                ManufacturerBox.Text = row.Cells["Manufacturer"].Value.ToString();
+            }
+        }
+
+        private void DeleteSoftwareBtn_Click(object sender, EventArgs e)
+        {
+            if (ViewSoftwareGrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a software asset to delete.");
+                return;
+            }
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this software asset?",
+                "Confirm Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    int softwareId = Convert.ToInt32(ViewSoftwareGrid.SelectedRows[0].Cells["SoftwareAssetId"].Value);
+
+                    using (var context = Program.CreateDbContext())
+                    {
+                        var software = context.SoftwareAssets.Find(softwareId);
+                        if (software != null)
+                        {
+                            context.SoftwareAssets.Remove(software);
+                            context.SaveChanges();
+
+                            MessageBox.Show("Deleted successfully.");
+
+                            LoadSoftwareAssets();
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("An error occurred: " + ex.Message);
+                }
+            }
+        }
     }
 }
