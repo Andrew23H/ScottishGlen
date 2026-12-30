@@ -37,12 +37,14 @@
             CollectSoftwareBtn = new Button();
             AddSoftwareBtn = new Button();
             CollectSoftwareLbl = new Label();
+            ViewSoftwareGrid = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)ViewSoftwareGrid).BeginInit();
             SuspendLayout();
             // 
             // OSNameLbl
             // 
             OSNameLbl.AutoSize = true;
-            OSNameLbl.Location = new Point(265, 132);
+            OSNameLbl.Location = new Point(117, 119);
             OSNameLbl.Name = "OSNameLbl";
             OSNameLbl.Size = new Size(63, 15);
             OSNameLbl.TabIndex = 0;
@@ -51,7 +53,7 @@
             // VersionLbl
             // 
             VersionLbl.AutoSize = true;
-            VersionLbl.Location = new Point(277, 174);
+            VersionLbl.Location = new Point(129, 161);
             VersionLbl.Name = "VersionLbl";
             VersionLbl.Size = new Size(51, 15);
             VersionLbl.TabIndex = 1;
@@ -60,7 +62,7 @@
             // ManufacturerLbl
             // 
             ManufacturerLbl.AutoSize = true;
-            ManufacturerLbl.Location = new Point(243, 216);
+            ManufacturerLbl.Location = new Point(95, 203);
             ManufacturerLbl.Name = "ManufacturerLbl";
             ManufacturerLbl.Size = new Size(85, 15);
             ManufacturerLbl.TabIndex = 2;
@@ -68,28 +70,28 @@
             // 
             // OSNameBox
             // 
-            OSNameBox.Location = new Point(342, 132);
+            OSNameBox.Location = new Point(194, 119);
             OSNameBox.Name = "OSNameBox";
             OSNameBox.Size = new Size(178, 23);
             OSNameBox.TabIndex = 3;
             // 
             // VersionBox
             // 
-            VersionBox.Location = new Point(342, 174);
+            VersionBox.Location = new Point(194, 161);
             VersionBox.Name = "VersionBox";
             VersionBox.Size = new Size(178, 23);
             VersionBox.TabIndex = 4;
             // 
             // ManufacturerBox
             // 
-            ManufacturerBox.Location = new Point(342, 213);
+            ManufacturerBox.Location = new Point(194, 200);
             ManufacturerBox.Name = "ManufacturerBox";
             ManufacturerBox.Size = new Size(178, 23);
             ManufacturerBox.TabIndex = 5;
             // 
             // CollectSoftwareBtn
             // 
-            CollectSoftwareBtn.Location = new Point(311, 287);
+            CollectSoftwareBtn.Location = new Point(163, 274);
             CollectSoftwareBtn.Name = "CollectSoftwareBtn";
             CollectSoftwareBtn.Size = new Size(91, 23);
             CollectSoftwareBtn.TabIndex = 6;
@@ -99,7 +101,7 @@
             // 
             // AddSoftwareBtn
             // 
-            AddSoftwareBtn.Location = new Point(431, 287);
+            AddSoftwareBtn.Location = new Point(283, 274);
             AddSoftwareBtn.Name = "AddSoftwareBtn";
             AddSoftwareBtn.Size = new Size(89, 23);
             AddSoftwareBtn.TabIndex = 7;
@@ -116,11 +118,20 @@
             CollectSoftwareLbl.TabIndex = 8;
             CollectSoftwareLbl.Text = "Collect Software";
             // 
+            // ViewSoftwareGrid
+            // 
+            ViewSoftwareGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ViewSoftwareGrid.Location = new Point(426, 119);
+            ViewSoftwareGrid.Name = "ViewSoftwareGrid";
+            ViewSoftwareGrid.Size = new Size(333, 178);
+            ViewSoftwareGrid.TabIndex = 9;
+            // 
             // SoftwareAssetForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(ViewSoftwareGrid);
             Controls.Add(CollectSoftwareLbl);
             Controls.Add(AddSoftwareBtn);
             Controls.Add(CollectSoftwareBtn);
@@ -132,6 +143,7 @@
             Controls.Add(OSNameLbl);
             Name = "SoftwareAssetForm";
             Text = "SoftwareAssetForm";
+            ((System.ComponentModel.ISupportInitialize)ViewSoftwareGrid).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -147,5 +159,6 @@
         private Button CollectSoftwareBtn;
         private Button AddSoftwareBtn;
         private Label CollectSoftwareLbl;
+        private DataGridView ViewSoftwareGrid;
     }
 }
