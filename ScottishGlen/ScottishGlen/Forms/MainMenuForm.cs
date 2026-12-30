@@ -15,7 +15,9 @@ public partial class MainMenuForm : Form
         assetForm.ShowDialog();
     }
 
-    
-
-    
+    private void SoftwareAssetsBtn_Click(object sender, EventArgs e)
+    {
+        SoftwareAssetForm softwareAssetForm = new SoftwareAssetForm();
+        softwareAssetForm.ShowDialog();
+    }
 }

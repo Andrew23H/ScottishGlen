@@ -31,11 +31,12 @@
             AssetBtn = new Button();
             employeeBtn = new Button();
             titleTxt = new Label();
+            SoftwareAssetsBtn = new Button();
             SuspendLayout();
             // 
             // AssetBtn
             // 
-            AssetBtn.Location = new Point(236, 254);
+            AssetBtn.Location = new Point(188, 254);
             AssetBtn.Name = "AssetBtn";
             AssetBtn.Size = new Size(127, 23);
             AssetBtn.TabIndex = 0;
@@ -45,7 +46,7 @@
             // 
             // employeeBtn
             // 
-            employeeBtn.Location = new Point(459, 254);
+            employeeBtn.Location = new Point(511, 254);
             employeeBtn.Name = "employeeBtn";
             employeeBtn.Size = new Size(123, 23);
             employeeBtn.TabIndex = 1;
@@ -60,13 +61,23 @@
             titleTxt.Size = new Size(488, 150);
             titleTxt.TabIndex = 2;
             titleTxt.Text = "ScottishGlen Asset \r\n         Tracker";
-            
+            // 
+            // SoftwareAssetsBtn
+            // 
+            SoftwareAssetsBtn.Location = new Point(351, 254);
+            SoftwareAssetsBtn.Name = "SoftwareAssetsBtn";
+            SoftwareAssetsBtn.Size = new Size(123, 23);
+            SoftwareAssetsBtn.TabIndex = 3;
+            SoftwareAssetsBtn.Text = "Add Software";
+            SoftwareAssetsBtn.UseVisualStyleBackColor = true;
+            SoftwareAssetsBtn.Click += SoftwareAssetsBtn_Click;
             // 
             // MainMenuForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(SoftwareAssetsBtn);
             Controls.Add(titleTxt);
             Controls.Add(employeeBtn);
             Controls.Add(AssetBtn);
@@ -80,5 +91,6 @@
         private Button AssetBtn;
         private Button employeeBtn;
         private Label titleTxt;
+        private Button SoftwareAssetsBtn;
     }
 }

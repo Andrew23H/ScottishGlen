@@ -1,0 +1,151 @@
+﻿namespace ScottishGlen.Forms
+{
+    partial class SoftwareAssetForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            OSNameLbl = new Label();
+            VersionLbl = new Label();
+            ManufacturerLbl = new Label();
+            OSNameBox = new TextBox();
+            VersionBox = new TextBox();
+            ManufacturerBox = new TextBox();
+            CollectSoftwareBtn = new Button();
+            AddSoftwareBtn = new Button();
+            CollectSoftwareLbl = new Label();
+            SuspendLayout();
+            // 
+            // OSNameLbl
+            // 
+            OSNameLbl.AutoSize = true;
+            OSNameLbl.Location = new Point(265, 132);
+            OSNameLbl.Name = "OSNameLbl";
+            OSNameLbl.Size = new Size(63, 15);
+            OSNameLbl.TabIndex = 0;
+            OSNameLbl.Text = "OS Name :";
+            // 
+            // VersionLbl
+            // 
+            VersionLbl.AutoSize = true;
+            VersionLbl.Location = new Point(277, 174);
+            VersionLbl.Name = "VersionLbl";
+            VersionLbl.Size = new Size(51, 15);
+            VersionLbl.TabIndex = 1;
+            VersionLbl.Text = "Version :";
+            // 
+            // ManufacturerLbl
+            // 
+            ManufacturerLbl.AutoSize = true;
+            ManufacturerLbl.Location = new Point(243, 216);
+            ManufacturerLbl.Name = "ManufacturerLbl";
+            ManufacturerLbl.Size = new Size(85, 15);
+            ManufacturerLbl.TabIndex = 2;
+            ManufacturerLbl.Text = "Manufacturer :";
+            // 
+            // OSNameBox
+            // 
+            OSNameBox.Location = new Point(342, 132);
+            OSNameBox.Name = "OSNameBox";
+            OSNameBox.Size = new Size(178, 23);
+            OSNameBox.TabIndex = 3;
+            // 
+            // VersionBox
+            // 
+            VersionBox.Location = new Point(342, 174);
+            VersionBox.Name = "VersionBox";
+            VersionBox.Size = new Size(178, 23);
+            VersionBox.TabIndex = 4;
+            // 
+            // ManufacturerBox
+            // 
+            ManufacturerBox.Location = new Point(342, 213);
+            ManufacturerBox.Name = "ManufacturerBox";
+            ManufacturerBox.Size = new Size(178, 23);
+            ManufacturerBox.TabIndex = 5;
+            // 
+            // CollectSoftwareBtn
+            // 
+            CollectSoftwareBtn.Location = new Point(311, 287);
+            CollectSoftwareBtn.Name = "CollectSoftwareBtn";
+            CollectSoftwareBtn.Size = new Size(91, 23);
+            CollectSoftwareBtn.TabIndex = 6;
+            CollectSoftwareBtn.Text = "Collect Info";
+            CollectSoftwareBtn.UseVisualStyleBackColor = true;
+            CollectSoftwareBtn.Click += CollectSoftwareBtn_Click;
+            // 
+            // AddSoftwareBtn
+            // 
+            AddSoftwareBtn.Location = new Point(431, 287);
+            AddSoftwareBtn.Name = "AddSoftwareBtn";
+            AddSoftwareBtn.Size = new Size(89, 23);
+            AddSoftwareBtn.TabIndex = 7;
+            AddSoftwareBtn.Text = "Add";
+            AddSoftwareBtn.UseVisualStyleBackColor = true;
+            AddSoftwareBtn.Click += AddSoftwareBtn_Click;
+            // 
+            // CollectSoftwareLbl
+            // 
+            CollectSoftwareLbl.AutoSize = true;
+            CollectSoftwareLbl.Location = new Point(378, 41);
+            CollectSoftwareLbl.Name = "CollectSoftwareLbl";
+            CollectSoftwareLbl.Size = new Size(93, 15);
+            CollectSoftwareLbl.TabIndex = 8;
+            CollectSoftwareLbl.Text = "Collect Software";
+            // 
+            // SoftwareAssetForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(CollectSoftwareLbl);
+            Controls.Add(AddSoftwareBtn);
+            Controls.Add(CollectSoftwareBtn);
+            Controls.Add(ManufacturerBox);
+            Controls.Add(VersionBox);
+            Controls.Add(OSNameBox);
+            Controls.Add(ManufacturerLbl);
+            Controls.Add(VersionLbl);
+            Controls.Add(OSNameLbl);
+            Name = "SoftwareAssetForm";
+            Text = "SoftwareAssetForm";
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private Label OSNameLbl;
+        private Label VersionLbl;
+        private Label ManufacturerLbl;
+        private TextBox OSNameBox;
+        private TextBox VersionBox;
+        private TextBox ManufacturerBox;
+        private Button CollectSoftwareBtn;
+        private Button AddSoftwareBtn;
+        private Label CollectSoftwareLbl;
+    }
+}

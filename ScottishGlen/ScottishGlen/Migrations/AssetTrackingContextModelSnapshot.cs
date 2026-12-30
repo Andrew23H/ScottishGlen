@@ -67,6 +67,24 @@ namespace ScottishGlen.Migrations
                     b.ToTable("CMP307_ScottishGlenAssets", (string)null);
                 });
 
+            modelBuilder.Entity("ScottishGlen.Models.AssetSoftwareLink", b =>
+                {
+                    b.Property<int>("AssetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SoftwareAssetId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("LinkDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("AssetId", "SoftwareAssetId");
+
+                    b.HasIndex("SoftwareAssetId");
+
+                    b.ToTable("CMP307_ScottishGlenAssetSoftwareLinks", (string)null);
+                });
+
             modelBuilder.Entity("ScottishGlen.Models.Department", b =>
                 {
                     b.Property<int>("DepartmentId")
@@ -141,11 +159,51 @@ namespace ScottishGlen.Migrations
                     b.ToTable("CMP307_ScottishGlenEmployees", (string)null);
                 });
 
+            modelBuilder.Entity("ScottishGlen.Models.SoftwareAsset", b =>
+                {
+                    b.Property<int>("SoftwareAssetId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("SoftwareAssetId"));
+
+                    b.Property<string>("Manufacturer")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("OSName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Version")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("SoftwareAssetId");
+
+                    b.ToTable("CMP307_ScottishGlenSoftwareAssets", (string)null);
+                });
+
             modelBuilder.Entity("ScottishGlen.Models.Asset", b =>
                 {
                     b.HasOne("ScottishGlen.Models.Employee", null)
                         .WithMany()
                         .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ScottishGlen.Models.AssetSoftwareLink", b =>
+                {
+                    b.HasOne("ScottishGlen.Models.Asset", null)
+                        .WithMany()
+                        .HasForeignKey("AssetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ScottishGlen.Models.SoftwareAsset", null)
+                        .WithMany()
+                        .HasForeignKey("SoftwareAssetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
